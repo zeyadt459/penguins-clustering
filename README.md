@@ -10,7 +10,7 @@ The Palmer Penguins dataset describes 344 penguins by bill length, bill depth, f
 
 ## Running the notebook
 
-The work is in `penguins_clustering.ipynb`.
+The work is in `penguins_clustering_project.ipynb`.
 
 1. Open it in Jupyter or upload it to Google Colab.
 2. Install the dependencies if they are missing: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`.
