@@ -1,0 +1,7 @@
+# Davies-Bouldin, purity and the tuning step
+
+I took the Davies-Bouldin index, the comparison with the species labels, and the tuning step. The Davies-Bouldin index measures how far apart the clusters are relative to how spread out each one is, and lower is better. For k = 1 to 5 it gave 0.7141, 0.9436, 0.9442, 0.9711 and 1.2202, so it is lowest at k = 2 and rises from there, which agrees with the elbow and the silhouette.
+
+The comparison with the species uses the label we kept aside and never fed into any clustering. Purity is 0.801 at k = 2 and 0.915 at k = 3, so three clusters line up with the three species better than two do, even though every internal metric prefers two. That disagreement is real rather than a mistake: the internal metrics reward compact, well-separated groups, and the species split does not fully agree with that, so the honest way to report it is to give both numbers and explain why they differ.
+
+For the tuning the notebook runs a grid over the hyperparameters and scores every combination with the silhouette, because K-means fits without labels and the silhouette does not need them. On GridSearchCV: it does work for clustering when it is given a callable scorer such as a silhouette scorer, since the estimator fits without a target and the score comes from the cluster assignments. The notebook ran the grid by hand, which is the same procedure with the loop written out.
