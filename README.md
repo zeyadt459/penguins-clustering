@@ -1,6 +1,6 @@
 # Palmer Penguins Clustering
 
-Machine Learning course project. We cluster the Palmer Penguins dataset with K-means and with density-based methods, then compare what each method finds.
+Machine Learning course project. We cluster the Palmer Penguins dataset with the four families of clustering the course covers, K-means, DBSCAN, a Gaussian mixture and agglomerative clustering, then compare what each method finds.
 
 Team members: Zeyad Tarek, Abdullah Kamel, Eyad Diaa, Salah Eldin, Saba, Yousef, Abdelrahman.
 
@@ -13,8 +13,10 @@ The Palmer Penguins dataset describes 344 penguins by bill length, bill depth, f
 The work is in `penguins_clustering_project.ipynb`.
 
 1. Open it in Jupyter or upload it to Google Colab.
-2. Install the dependencies if they are missing: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`.
-3. Run all cells from top to bottom. The last cell is a small input form: enter four measurements and it prints the cluster and the distance to each centroid.
+2. Install the dependencies if they are missing: `pandas`, `numpy`, `scikit-learn`, `scipy`, `matplotlib`, `seaborn`.
+3. Run all cells from top to bottom. Section 12 is a small input form: enter four measurements and it prints the cluster and the distance to each centroid.
+
+There is also a web version of that form: https://zeyadtarek2090-penguin-cluster-explorer.static.hf.space/
 
 ## Headline results
 
@@ -23,7 +25,10 @@ The work is in `penguins_clustering_project.ipynb`.
 | Rows after cleaning | 342 (from 344) |
 | Number of clusters chosen | 2 |
 | WCSS at k = 2 | 565.71 |
-| Silhouette at k = 2 (K-means) | 0.4472 |
+| Silhouette at k = 2 (K-means) | 0.5315 |
+| Davies-Bouldin at k = 2 (K-means) | 0.7141 |
+| Gaussian mixture at k = 2 | same partition as K-means; BIC lowest at k = 3 (2553.62) |
+| Agglomerative, ward, at k = 2 | same partition as K-means |
 | DBSCAN, eps 0.6 and min_samples 6 | silhouette 0.5613, 37 noise points (10.8%) |
 | HDBSCAN, min_cluster_size 25 | silhouette 0.5406, 7 noise points |
 | Purity against true species | 0.801 at k = 2, 0.915 at k = 3 |
@@ -31,7 +36,7 @@ The work is in `penguins_clustering_project.ipynb`.
 
 ## Who wrote which section
 
-- Zeyad Tarek: project overview, the pipeline, and why k = 2. `sections/zeyad.md`
+- Zeyad Tarek: project overview, the pipeline, why k = 2, and the later additions, the Gaussian mixture, agglomerative clustering with the dendrogram, the two-crescents demo, the mixed-data baseline, the initialiser comparison, the lecture's elbow rule and the web app. `sections/zeyad.md`
 - Abdullah Kamel: data cleaning and preparation. `sections/abdullah.md`
 - Eyad Diaa: K-means, k-means++ and the WCSS curve. `sections/eyad.md`
 - Salah Eldin: DBSCAN and HDBSCAN. `sections/salah.md`
